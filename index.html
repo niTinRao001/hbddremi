@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, Emila (nerfed + font & color update)</title>
+    <title>Happy Birthday, Emila </title>
     <meta name="description" content="A simpler birthday greeting for Emila">
     <!-- keep same fonts but fewer external libs -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,66 +16,69 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Quicksand', 'Comfortaa', sans-serif;  /* changed font */
-            background: #0f0f1a;
-            color: #EAD7F5;  /* softer lavender for body text */
+            font-family: 'Quicksand', 'Comfortaa', sans-serif;
+            /* ——— changed from dark to white ——— */
+            background: #ffffff; 
+            color: #2D3A4B;  /* deeper slate for body text, better contrast on white */
             min-height: 100vh;
             padding: 0;
             margin: 0;
         }
         .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
         h1, h2, h3, .handwriting {
-            font-family: 'Comfortaa', 'Quicksand', cursive;  /* modern rounded font */
-            color: #FFC8E8;  /* pastel pink for headings */
+            font-family: 'Comfortaa', 'Quicksand', cursive;
+            color: #C45A8A;  /* richer dusty rose for headings – soft but visible on white */
         }
         .handwriting {
-            font-family: 'Dancing Script', cursive;  /* keep signature style but new color */
-            color: #FFB3C6;  
+            font-family: 'Dancing Script', cursive;
+            color: #C45A8A;  
         }
 
-        /* nerfed night sky: static simple stars, no moon glow, no floating elements */
+        /* ——— white mode sky / background ——— */
         .night-sky {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: #0b0b14;
+            background: #faf7ff;  /* very light lavender-tinted white */
             z-index: -1;
         }
         .stars {
             position: absolute; width: 100%; height: 100%;
         }
         .star {
-            position: absolute; background-color: #aaa; border-radius: 50%;
-            width: 2px; height: 2px; opacity: 0.5;
+            position: absolute; background-color: #bbaad1; /* soft lavender-grey stars */
+            border-radius: 50%;
+            width: 2px; height: 2px; opacity: 0.3;
         }
         .mountains {
             position: absolute; bottom: 0; left: 0; width: 100%; height: 20%;
-            background: #1a1a2e;
-            opacity: 0.5;
+            background: #e3d9f2;  /* very pale lilac instead of dark */
+            opacity: 0.4;
         }
         .content {
-            background: rgba(26, 26, 46, 0.9);
+            background: rgba(255, 250, 245, 0.9);  /* soft cream, almost white */
             border-radius: 16px;
             padding: 40px;
             margin: 40px auto;
             max-width: 800px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05), 0 0 0 1px rgba(196, 90, 138, 0.1); /* subtle pink border */
         }
         footer {
             text-align: center; padding: 30px; margin-top: 40px;
-            color: #B6E2D9; border-top: 1px solid #333;
+            color: #5E7A8C; border-top: 1px solid #dccfec;
             font-family: 'Quicksand', sans-serif;
         }
         .btn-nerf {
             display: inline-block; padding: 10px 24px;
-            background: #4a4e6b; color: #FCE4F0; border-radius: 30px;
+            background: #C45A8A; color: #ffffff; border-radius: 30px;
             text-decoration: none; font-weight: 600; border: none;
             font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 2px 6px rgba(196,90,138,0.2);
         }
-        .btn-nerf:hover { background: #5a5e7b; }
+        .btn-nerf:hover { background: #b34c7a; }
 
-        /* cake: shiny colors from previous version */
+        /* cake: shiny colors (unchanged – they look great on white) */
         .birthday-cake svg {
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));
         }
         .cake-layer1 { fill: #FFB347; } 
         .cake-layer2 { fill: #59C7EB; } 
@@ -115,10 +118,16 @@
         }
 
         nav {
-            background: #1a1a2e; padding: 1rem 0; position: sticky; top:0; z-index:10;
+            background: #ffffffdd; 
+            backdrop-filter: blur(4px);
+            border-bottom: 1px solid #ecd6f0;
+            padding: 1rem 0; 
+            position: sticky; 
+            top:0; 
+            z-index:10;
         }
-        .nav-link { color: #CBB5E6; margin: 0 1rem; text-decoration: none; font-family: 'Quicksand', sans-serif; }
-        .nav-link:hover { color: #FFC8E8; }
+        .nav-link { color: #5f4b70; margin: 0 1rem; text-decoration: none; font-family: 'Quicksand', sans-serif; }
+        .nav-link:hover { color: #C45A8A; }
 
         .md\:hidden { display: none; }
 
@@ -127,19 +136,26 @@
             margin-top: 30px;
         }
         .wish-item {
-            background: #262338; padding: 20px; border-radius: 12px; width: 220px;
-            text-align: center; color: #EAD7F5; font-family: 'Quicksand', sans-serif;
+            background: #f7f0fa;  /* light lavender */
+            padding: 20px; border-radius: 12px; width: 220px;
+            text-align: center; color: #2D3A4B; font-family: 'Quicksand', sans-serif;
+            border: 1px solid #f0ddf5;
         }
-        .wish-item h3 { color: #FFC8E8; margin-bottom: 8px; font-size: 1.3rem; font-family: 'Comfortaa', sans-serif; }
+        .wish-item h3 { color: #C45A8A; margin-bottom: 8px; font-size: 1.3rem; font-family: 'Comfortaa', sans-serif; }
 
-        /* additional text color overrides */
-        .text-gray-300 { color: #D5C7E8 !important; }
-        .text-purple-400 { color: #D9B0FF !important; }
-        .text-pink-400 { color: #FFB3D9 !important; }
-        .bg-pink-400 { background-color: #FFA5C8 !important; }
-        h1, h2, h3, .handwriting, .font-bold { color: #FFC8E8; }
-        .content p { color: #ECDEF5; line-height: 1.7; }
-        .content .handwriting { color: #FFB3C6; }
+        /* override tailwind text colours for white background */
+        .text-gray-300 { color: #4a4f60 !important; }
+        .text-purple-400 { color: #A368B5 !important; }
+        .text-pink-400 { color: #C45A8A !important; }
+        .bg-pink-400 { background-color: #FFB6C1 !important; }
+        h1, h2, h3, .handwriting, .font-bold { color: #C45A8A; }
+        .content p { color: #2D3A4B; line-height: 1.7; }
+        .content .handwriting { color: #C45A8A; }
+
+        /* additional tweaks for readability */
+        #home p, #message p, #wishes p { color: #2D3A4B; }
+        .content .text-center.font-medium { color: #2D3A4B; }
+        footer p { color: #5E7A8C; }
     </style>
 </head>
 <body>
@@ -153,7 +169,7 @@
     <nav>
         <div class="container">
             <div class="flex justify-between items-center">
-                <span class="text-xl font-bold handwriting" style="color:#FFB3D9;">For Emila</span>
+                <span class="text-xl font-bold handwriting" style="color:#C45A8A;">For Emila</span>
                 <div class="flex items-center space-x-6">
                     <a href="#home" class="nav-link text-sm">Home</a>
                     <a href="#message" class="nav-link text-sm">My Message</a>
@@ -168,8 +184,8 @@
         <div class="container">
             <div class="flex flex-col md:flex-row items-center justify-between gap-8">
                 <div class="md:w-1/2 text-center md:text-left">
-                    <h1 class="text-5xl md:text-6xl font-bold mb-4 " style="color:#FFB3D9;">Happy Birthday, Emila!</h1>
-                    <p class="text-lg md:text-xl mb-6" style="color:#D5C7E8;">Just a simple page to say you're awesome. Hope your day is filled with good vibes.</p>
+                    <h1 class="text-5xl md:text-6xl font-bold mb-4 " style="color:#C45A8A;">Happy Birthday, Emila!</h1>
+                    <p class="text-lg md:text-xl mb-6" style="color:#2D3A4B;">Just a simple page to say you're awesome. Hope your day is filled with good vibes.</p>
                     <a href="#message" class="btn-nerf inline-block">Read message</a>
                 </div>
                 <div class="md:w-1/2 flex justify-center">
@@ -196,8 +212,8 @@
                                     <stop offset="80%" stop-color="#FF6F91" />
                                 </radialGradient>
                             </defs>
-                            <ellipse cx="200" cy="350" rx="120" ry="20" fill="#2f2f42" />
-                            <ellipse cx="200" cy="340" rx="100" ry="10" fill="#373753" />
+                            <ellipse cx="200" cy="350" rx="120" ry="20" fill="#c0b3d0" /> <!-- lighter plate -->
+                            <ellipse cx="200" cy="340" rx="100" ry="10" fill="#d1c2e0" />
                             <rect x="100" y="220" width="200" height="80" rx="10" fill="url(#shinyGradient1)" />
                             <rect x="120" y="180" width="160" height="40" rx="8" fill="url(#shinyGradient2)" />
                             <rect x="140" y="150" width="120" height="30" rx="6" fill="url(#shinyGradient3)" />
@@ -215,7 +231,7 @@
                             <circle cx="150" cy="200" r="4" fill="#FFFDE7" filter="url(#glow)" opacity="0.8" />
                             <circle cx="250" cy="195" r="5" fill="#FFFDE7" filter="url(#glow)" opacity="0.9" />
                             <circle cx="200" cy="170" r="4" fill="#FFFDE7" filter="url(#glow)" opacity="0.7" />
-                            <text x="200" y="200" font-family="'Dancing Script', cursive" font-size="24" fill="#392E4A" text-anchor="middle" font-weight="bold">Emila</text>
+                            <text x="200" y="200" font-family="'Dancing Script', cursive" font-size="24" fill="#3d2d4a" text-anchor="middle" font-weight="bold">Emila</text>
                         </svg>
                     </div>
                 </div>
@@ -227,17 +243,17 @@
     <section id="message" style="padding: 40px 0;">
         <div class="container">
             <div class="text-center mb-8">
-                <h2 class="text-4xl font-bold mb-2" style="color:#FFC8E8;">For You, Emila</h2>
-                <div class="w-24 h-1 bg-pink-400 mx-auto" style="background:#FFA5C8;"></div>
+                <h2 class="text-4xl font-bold mb-2" style="color:#C45A8A;">For You, Emila</h2>
+                <div class="w-24 h-1 bg-pink-400 mx-auto" style="background:#FFB6C1;"></div>
             </div>
             <div class="content">
                 <div class="space-y-5 text-lg">
-                    <p class="text-center font-medium" style="color:#ECDEF5;">My Son, Emila</p>
-                    <p style="color:#ECDEF5;">Hey, on your special day I just want to say how great it is to have you in my life. You bring good vibes wherever you go, and things honestly feel lighter when you’re around.</p>
-                    <p style="color:#ECDEF5;">You’re the kind of friend who makes even simple moments fun. Whether we’re talking nonstop or just studying quietly, it always feels comfortable and easy with you.</p>
-                    <p class="text-center font-medium handwriting text-2xl" style="color:#FFB3C6;">"Good friends like you make ordinary days memorable too."</p>
-                    <p style="color:#ECDEF5;">I hope this birthday brings you plenty of laughs, good memories, and things that genuinely make you happy. May this year treat you well and give you lots to smile about.</p>
-                    <p class="text-right font-medium" style="color:#ECDEF5;">Best wishes always,<br>pew pew</p>
+                    <p class="text-center font-medium" style="color:#2D3A4B;">My Son, Emila</p>
+                    <p style="color:#2D3A4B;">Hey, on your special day I just want to say how great it is to have you in my life. You bring good vibes wherever you go, and things honestly feel lighter when you’re around.</p>
+                    <p style="color:#2D3A4B;">You’re the kind of friend who makes even simple moments fun. Whether we’re talking nonstop or just studying quietly, it always feels comfortable and easy with you.</p>
+                    <p class="text-center font-medium handwriting text-2xl" style="color:#C45A8A;">"Good friends like you make ordinary days memorable too."</p>
+                    <p style="color:#2D3A4B;">I hope this birthday brings you plenty of laughs, good memories, and things that genuinely make you happy. May this year treat you well and give you lots to smile about.</p>
+                    <p class="text-right font-medium" style="color:#2D3A4B;">Best wishes always,<br>pew pew</p>
                 </div>
             </div>
         </div>
@@ -247,9 +263,9 @@
     <section id="wishes" style="padding: 40px 0 60px;">
         <div class="container">
             <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold mb-2" style="color:#FFC8E8;">Birthday Wishes</h2>
-                <div class="w-24 h-1 bg-pink-400 mx-auto" style="background:#FFA5C8;"></div>
-                <p class="text-xl mt-4 max-w-xl mx-auto" style="color:#D5C7E8;">A few simple wishes for you</p>
+                <h2 class="text-4xl font-bold mb-2" style="color:#C45A8A;">Birthday Wishes</h2>
+                <div class="w-24 h-1 bg-pink-400 mx-auto" style="background:#FFB6C1;"></div>
+                <p class="text-xl mt-4 max-w-xl mx-auto" style="color:#2D3A4B;">A few simple wishes for you</p>
             </div>
 
             <div class="wishes-simple">
@@ -273,8 +289,8 @@
 
             <div class="mt-16 text-center max-w-2xl mx-auto">
                 <div class="content">
-                    <h3 class="text-2xl font-bold mb-4" style="color:#D9B0FF;">My Greatest Wish</h3>
-                    <p class="text-lg" style="color:#ECDEF5;">More than anything, I hope you learn to see yourself the way others do – as someone genuinely talented, kind, and great to be around. I hope this year reminds you how much you matter.</p>
+                    <h3 class="text-2xl font-bold mb-4" style="color:#A368B5;">My Greatest Wish</h3>
+                    <p class="text-lg" style="color:#2D3A4B;">More than anything, I hope you learn to see yourself the way others do – as someone genuinely talented, kind, and great to be around. I hope this year reminds you how much you matter.</p>
                 </div>
             </div>
         </div>
@@ -282,11 +298,11 @@
 
     <!-- Footer – updated colors -->
     <footer>
-        <p class="mb-2" style="color:#B6E2D9;">Made with Little Moons and Twinkly Stars, for someone even rarer :)</p>
-        <p style="color:#B6E2D9;">PewPew - A gift from the Brats</p>
+        <p class="mb-2" style="color:#5E7A8C;">Made with Little Moons and Twinkly Stars, for someone even rarer :)</p>
+        <p style="color:#5E7A8C;">PewPew - A gift from the Brats</p>
     </footer>
 
-    <!-- minimal JS: static stars, smooth scroll, active nav (unchanged) -->
+    <!-- minimal JS: static stars, smooth scroll, active nav (unchanged but works on white) -->
     <script>
         (function(){
             const starsContainer = document.getElementById('stars');
@@ -298,7 +314,7 @@
                     star.style.height = star.style.width;
                     star.style.left = Math.random() * 100 + '%';
                     star.style.top = Math.random() * 100 + '%';
-                    star.style.opacity = 0.3 + Math.random() * 0.3;
+                    star.style.opacity = 0.2 + Math.random() * 0.2;
                     starsContainer.appendChild(star);
                 }
             }
